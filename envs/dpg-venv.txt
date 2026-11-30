@@ -1,0 +1,29 @@
+# DPG-Bench scoring env (bench/dpg_score.py): python3.12 -m venv venvs/dpg && venvs/dpg/bin/pip install -r envs/dpg-venv.txt
+# Run with PYTHONPATH=bench/dpg_stub (fairseq, which modelscope's OFA code imports, does not import on Python 3.12).
+# NOT the paper run's freeze (it was not kept). Known from that run: Python 3.12, modelscope 1.39. The torch,
+# transformers and accelerate pins are the training env's (envs/grpo-venv.txt); the rest are what modelscope's VQA
+# pipeline imports. Checked: the set installs with uv into a fresh Python 3.12 venv on macOS arm64 and resolves for
+# Linux x86_64 (uv pip compile); the ModelScope VQA pipeline modules import (on macOS with decord stubbed: it has no
+# arm64 wheel). The mPLUG model was not loaded or run with these pins.
+modelscope==1.39.1
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.17.0
+accelerate==1.14.0
+numpy==2.3.5
+pandas==3.0.5
+pillow==12.3.0
+tqdm==4.70.0
+addict==2.4.0
+simplejson==3.20.2
+sortedcontainers==2.4.0
+timm==1.0.29
+einops==0.8.2
+datasets==5.0.1
+scipy==1.18.1
+PyYAML==6.0.3
+python-dateutil==2.9.0.post0
+attrs==25.4.0
+oss2==2.19.1
+opencv-python-headless==4.13.0.92
+decord==0.6.0; platform_system == "Linux"

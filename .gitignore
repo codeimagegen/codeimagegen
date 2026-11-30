@@ -1,0 +1,26 @@
+.env
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+# outputs, models and downloaded data stay out of git
+output*/
+runs/
+logs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.jsonl
+# the data that ships: GRPO prompts, frozen eval cases, synthetic GenEval2-style prompts
+!data/grpo-prompts/*.jsonl
+!data/eval/*.jsonl
+# built from upstream by bench/build_cases.py (WISE has no licence; see bench/fetch.sh)
+data/eval/dpg-*
+data/eval/wise-*
+third_party/
+
+# Project-specific
+models
+venvs

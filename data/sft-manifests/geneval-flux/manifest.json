@@ -1,0 +1,72 @@
+{
+  "version": "t2i-35k-geneval-flux-50-50-8192-v1",
+  "count": 35000,
+  "capacity": 8192,
+  "max_sequence_tokens": 8191,
+  "teacher_counts": {
+    "gpt-5.6-luna": 17500,
+    "gpt-5.6-sol": 7000,
+    "gpt-5.6-terra": 10500
+  },
+  "family_counts": {
+    "geneval2": 17500,
+    "flux": 17500
+  },
+  "family_teacher_counts": {
+    "geneval2/luna": 8750,
+    "flux/luna": 8750,
+    "flux/sol": 3500,
+    "geneval2/sol": 3500,
+    "geneval2/terra": 5250,
+    "flux/terra": 5250
+  },
+  "quota": {
+    "geneval2": {
+      "gpt-5.6-sol": 3500,
+      "gpt-5.6-terra": 5250,
+      "gpt-5.6-luna": 8750
+    },
+    "flux": {
+      "gpt-5.6-sol": 3500,
+      "gpt-5.6-terra": 5250,
+      "gpt-5.6-luna": 8750
+    }
+  },
+  "available": {
+    "geneval2/sol": 3620,
+    "geneval2/terra": 5284,
+    "geneval2/luna": 8979,
+    "flux/sol": 3573,
+    "flux/terra": 5365,
+    "flux/luna": 8932
+  },
+  "kept_v2": 15440,
+  "new_rows": {
+    "geneval2/terra": 268,
+    "geneval2/luna": 1792,
+    "flux/sol": 3500,
+    "flux/terra": 5250,
+    "flux/luna": 8750
+  },
+  "new_by_run": {
+    "t2i-sft-ge2-b-20261110": 2009,
+    "t2i-sft-ge2-a-20261110": 51,
+    "t2i-sft-flux-full-20261110": 8788,
+    "t2i-sft-flux-topup-20261110": 1205,
+    "t2i-sft-flux-topup3-20261110": 846,
+    "t2i-sft-flux-topup5-20261110": 381,
+    "t2i-sft-flux-topup4-20261110": 1563,
+    "t2i-sft-flux-pilot-20261110": 47,
+    "t2i-sft-flux-topup6-20261110": 3320,
+    "t2i-sft-flux-topup2-20261110": 1350
+  },
+  "prism_related_images_excluded": 1134,
+  "shortfall": {},
+  "selection": "The T2I SFT corpus: 35,000 examples, 50% GenEval2-style synthetic prompts / 50% FLUX-Reason-6M captions, no COCO; teachers 20% Sol / 30% Terra / 50% Luna.",
+  "v2_train_sha256": "d90b8ef1ab53915b86231dff0b8027a4328156ffdad4c6d98c4b77d354132652",
+  "outputs": {
+    "train.jsonl": "716c1c2143919c954794b133503bd2c61b776ee8b3a9ad4ad8839e2552337be6",
+    "register.jsonl": "dd2015fe725f0f840c55d3b004475d5c71ed79dd34d75bcf787e1f0486442f19",
+    "validation.jsonl": "b9c2761ac9bf993c36c2c325dc68d7fd0666d66c914cdddd2e9d5d873d0bc58a"
+  }
+}

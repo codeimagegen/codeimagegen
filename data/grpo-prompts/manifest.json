@@ -1,0 +1,157 @@
+{
+ "version": "grpo-prompts",
+ "selection": "GRPO training prompts: 1000 GenEval2-style + 1000 PRISM-style, none from the SFT set, no COCO.\ngeneval2 (1000): compositional prompts from the GenEval2 grammar generator, never given to a teacher and not in SFT\n train/validation, about 125 per atom count 3..10 like the official set. vqa_list/atom_count/skills are kept.\nprism (1000): FLUX-Reason-6M captions, 143/143/143/143/143/143/142 over the 7 PRISM tracks. Track -> caption column:\n composition, entity, text_rendering=text, imagination=imaginative, style, affection=abstract, long_text=detail.\n Length matched to the PRISM track by word-count deciles. Each FLUX image id used once.\nExclusions (normalised exact match): every SFT prompt and every prompt sent to a teacher; for PRISM rows also anything\n with word-set Jaccard >= 0.5 to a PRISM-Bench prompt. Selection is by sha256 rank, no scores.\n",
+ "counts": {
+  "geneval2": 1000,
+  "prism": 1000
+ },
+ "prism_tracks": {
+  "composition": {
+   "candidates": 50563,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "entity": {
+   "candidates": 27725,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "text_rendering": {
+   "candidates": 15613,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "imagination": {
+   "candidates": 16253,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "style": {
+   "candidates": 20961,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "affection": {
+   "candidates": 22558,
+   "dropped_near_prism": 0,
+   "picked": 143,
+   "per_length_decile": [
+    15,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ]
+  },
+  "long_text": {
+   "candidates": 59798,
+   "dropped_near_prism": 0,
+   "picked": 142,
+   "per_length_decile": [
+    16,
+    29,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    13,
+    0
+   ]
+  }
+ },
+ "atom_counts": {
+  "3": 141,
+  "4": 120,
+  "5": 120,
+  "6": 136,
+  "7": 123,
+  "8": 108,
+  "9": 123,
+  "10": 129
+ },
+ "excluded_prompts": 39957,
+ "caption_shards": [
+  "Aesthetics-Part01-00007.jsonl",
+  "Aesthetics-Part01-00207.jsonl",
+  "Aesthetics-Part01-00412.jsonl",
+  "Aesthetics-Part02-00007.jsonl",
+  "Aesthetics-Part02-00227.jsonl",
+  "Aesthetics-Part02-00451.jsonl",
+  "Imaginative-00007.jsonl",
+  "Imaginative-00084.jsonl",
+  "Imaginative-00165.jsonl",
+  "Text-00007.jsonl",
+  "Text-00071.jsonl",
+  "Text-00140.jsonl"
+ ],
+ "train_sha256": "74b7c55a462bf636737a37fd7af12b950db47f3f1d48f3055b0c2ef75e4c8b8e",
+ "paper_runs_train_sha256": "4b8eba462c5aad3a73a2e3a0d86fa399d54d0e4520a994c7833310e2c18f3d90",
+ "redaction": "The paper runs used the unredacted train.jsonl (paper_runs_train_sha256). In the shipped file (train_sha256) one prompt's email address is replaced with [email]; nothing else differs."
+}

@@ -1,0 +1,126 @@
+{
+  "rollout": 0,
+  "selection": "fixed hash-ranked 5 compositional, 5 natural, and 2 per broad category; use rollout 0",
+  "prompts": [
+    {
+      "prompt_id": "val-v1-geneval2-synth-v2-2080",
+      "family": "compositional",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-geneval2-synth-v2-0603",
+      "family": "compositional",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-geneval2-synth-v2-0081",
+      "family": "compositional",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-geneval2-synth-v2-1195",
+      "family": "compositional",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-geneval2-synth-v2-0010",
+      "family": "compositional",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-coco-train2017-000000251311-382128",
+      "family": "natural",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-coco-train2017-000000455166-466149",
+      "family": "natural",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-coco-train2017-000000297488-251603",
+      "family": "natural",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-coco-train2017-000000073437-684644",
+      "family": "natural",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-coco-train2017-000000318701-177351",
+      "family": "natural",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-affection-validation-004",
+      "family": "broad",
+      "prism_category": "affection"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-affection-validation-008",
+      "family": "broad",
+      "prism_category": "affection"
+    },
+    {
+      "prompt_id": "cap8192-val-sol-029",
+      "family": "broad",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-composition-validation-006",
+      "family": "broad",
+      "prism_category": "composition"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-entity-validation-003",
+      "family": "broad",
+      "prism_category": "entity"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-entity-validation-004",
+      "family": "broad",
+      "prism_category": "entity"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-imagination-validation-005",
+      "family": "broad",
+      "prism_category": "imagination"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-imagination-validation-007",
+      "family": "broad",
+      "prism_category": "imagination"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-long_text-validation-007",
+      "family": "broad",
+      "prism_category": "long_text"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-long_text-validation-003",
+      "family": "broad",
+      "prism_category": "long_text"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-style-validation-004",
+      "family": "broad",
+      "prism_category": "style"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-style-validation-008",
+      "family": "broad",
+      "prism_category": "style"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-text_rendering-validation-009",
+      "family": "broad",
+      "prism_category": "text_rendering"
+    },
+    {
+      "prompt_id": "val-v1-broad-v2-text_rendering-validation-006",
+      "family": "broad",
+      "prism_category": "text_rendering"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "count": 191,
+  "teacher_counts": {
+    "gpt-5.6-sol": 40,
+    "gpt-5.6-terra": 53,
+    "gpt-5.6-luna": 98
+  },
+  "max_sequence_tokens": 8090,
+  "train_overlap": 0,
+  "sha256": "b9c2761ac9bf993c36c2c325dc68d7fd0666d66c914cdddd2e9d5d873d0bc58a",
+  "source": "v1 validation rows <=8192 plus reserved validation-only Sol attempts",
+  "written_after_freeze": "freeze run used script copy staged before this line was added; content identical to the script line"
+}

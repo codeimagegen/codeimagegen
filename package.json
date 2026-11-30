@@ -1,0 +1,12 @@
+{
+  "name": "cig",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "acorn": "^8.14.0",
+    "image-size": "^2.0.2",
+    "openai": "^4.68.0",
+    "puppeteer": "^23.0.0",
+    "terser": "5.36.0"
+  }
+}

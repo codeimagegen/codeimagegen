@@ -1,0 +1,2 @@
+# PROMPT_SET name -> prompt file (relative to GRPO_REPO). Add a line for a new set; never reuse a name.
+ge2-prism	data/grpo-prompts/train.jsonl	1000 GenEval2-style + 1000 PRISM-style (FLUX-Reason-6M), none in SFT, no COCO
