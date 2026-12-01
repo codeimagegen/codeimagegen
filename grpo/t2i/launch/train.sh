@@ -10,7 +10,7 @@
 # Machine settings (not in a config): GRPO_MODEL GRPO_OUTPUT (required); GRPO_REPO (default: this checkout);
 #   GRPO_TRAIN_GPUS (0,1) GRPO_VLLM_GPUS (2,3) GRPO_VLLM_HOST GRPO_VLLM_NGPU GRPO_VLLM_DP (1) GRPO_TRAIN_ENV (venvs/train)
 #   GRPO_EVAL_ENV (venvs/eval) GRPO_TRITON_CACHE GRPO_RENDER_ENV GRPO_RUN_NAME GRPO_PROMPTS GRPO_WANDB_PROJECT
-#   GRPO_WANDB_ENTITY GRPO_WANDB_MODE GRPO_STALL_S (2700) GRPO_STALL_GRACE_S (3600) GRPO_MIN_FREE_GB (10)
+#   GRPO_WANDB_ENTITY GRPO_WANDB_MODE GRPO_STALL_S GRPO_STALL_GRACE_S (both relay timeout + 600) GRPO_MIN_FREE_GB (10)
 #   GRPO_SPACE_WAIT_S (7200).
 # Resume: run the same command again. GRPO_AMEND_RESUME=<reason> resumes with changed source files (grpo/amendment.py).
 # Smoke test: GRPO_STEPS=6 GRPO_RESUME_TEST_AT=5 GRPO_REPORT_TO=none (stops after checkpoint 5, restarts and resumes).
@@ -210,7 +210,9 @@ phase() {
   CUDA_VISIBLE_DEVICES=$GRPO_TRAIN_GPUS "$GRPO_TRAIN_ENV/bin/torchrun" --nproc_per_node="$GRPO_TRAIN_NPROC" -m grpo.t2i.trainer "${TRAIN_ARGS[@]}" &
   GRPO_TRAIN_PID=$!
   (
-    t0=$(date +%s); STALL=${GRPO_STALL_S:-2700}; GRACE=${GRPO_STALL_GRACE_S:-3600}
+    t0=$(date +%s); relay=${GRPO_RELAY_TIMEOUT_S:-3600}
+    # Both above the relay timeout, so a stuck judge step fails with "Relay results missing", not the watchdog.
+    STALL=${GRPO_STALL_S:-$((relay + 600))}; GRACE=${GRPO_STALL_GRACE_S:-$((relay + 600))}
     while kill -0 "$GRPO_TRAIN_PID" 2>/dev/null; do
       sleep 60; now=$(date +%s)
       # `|| true`: before the first update there is no file, and under set -e a failing stat would end this loop

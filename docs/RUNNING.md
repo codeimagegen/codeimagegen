@@ -14,6 +14,8 @@ What you need:
   supported.
 - Python 3.12 with its headers (`python3.12-dev` on Ubuntu; vLLM compiles against them), or [uv](https://docs.astral.sh/uv/) (run the setup with `USE_UV=1` then).
 - Node 22 or newer.
+- GCC 11 or newer (`g++ --version`). fla's fp16 path compiles a TileLang kernel with nvcc, which uses `$CXX`, then
+  `$CC`, then `g++`. On older systems load a newer gcc module or set `CXX`.
 - About 250 GB of disk and 64 GB of RAM (the merge runs on the CPU).
 - An OpenAI API key and a Hugging Face token.
 
@@ -116,6 +118,7 @@ Start it first, in its own window, with the same config, and leave it running:
 It keeps every request and answer in `$GRPO_OUTPUT-relay-log`. `--max-calls` (30,000; 60,000 for avgR) caps the calls of
 one relay process; past it the step fails and training stops. Run the relay from the same commit as the trainer: the
 reward refuses scores from a different judge file. To relay from another machine, set `REMOTE=host:/path/to/relay`.
+The relay machine must stay awake for the whole run; a sleeping laptop stalls training.
 
 ### Two nodes (the paper's layout)
 
@@ -276,6 +279,8 @@ that would make more. WISE scoring costs about $3.5 per model; DPG-Bench and Gen
   `adapter_model.safetensors` on every rank and checks it; keep that if you change the resume code.
 - The pinned nvcc (13.4) does not match torch's CUDA headers (13.0), so building CUDA extensions in `venvs/train`
   fails. Install `nvidia-cuda-nvcc==13.0.88 nvidia-nvvm==13.0.88 nvidia-cuda-crt==13.0.88` first if you need one.
+- `namespace "std" has no member "conjunction"` when the trainer starts: nvcc is using an old host compiler (seen with
+  gcc 8.5) to build fla's TileLang kernel. Load GCC 11 or newer, or set `CXX` to one (gcc 13 works).
 - `train/train_lora.py` sets `HF_HUB_OFFLINE=1`. Set `HF_HUB_OFFLINE=0` for `--push-to-hub`.
 
 ## 8. All settings
@@ -341,7 +346,7 @@ GRPO (`grpo/t2i/launch/train.sh`, `run_relay.sh`, `vllm_node.sh`, `trainer_node.
 | `GRPO_TRITON_CACHE` | | machine | a warmed Triton cache directory; saves autotuning on the first updates |
 | `GRPO_RENDER_ENV` | | machine | a script to source that puts node and Chrome's libraries on PATH |
 | `GRPO_RUN_NAME`, `GRPO_WANDB_PROJECT`, `GRPO_WANDB_ENTITY`, `GRPO_WANDB_MODE` | | machine | W&B run name (default: the output directory's name), project, entity, mode (default online, offline without a login) |
-| `GRPO_STALL_S`, `GRPO_STALL_GRACE_S` | | machine | the watchdog stops a trainer with no update for 2700 s (3600 s before the first) |
+| `GRPO_STALL_S`, `GRPO_STALL_GRACE_S` | | machine | the watchdog stops a trainer with no update for `GRPO_RELAY_TIMEOUT_S` + 600 s (4200 s) |
 | `GRPO_MIN_FREE_GB`, `GRPO_SPACE_WAIT_S` | | machine | a checkpoint save waits up to 7200 s for 10 GB free disk |
 | `GRPO_AMEND_RESUME`, `GRPO_RESUME_TEST_AT`, `GRPO_DRY_RUN` | | per launch | resume with changed source files; smoke-test stop and resume; print the settings only |
 | `VLLM_NODE`, `TRAINER_HOST`, `WORK` | | machine (2 nodes) | node B's host name (`trainer_node.sh`); node A's, to stop when it is gone, and the scratch directory (`vllm_node.sh`) |

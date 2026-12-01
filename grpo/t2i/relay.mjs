@@ -88,6 +88,7 @@ let unpushed = true;
 
 async function pass() {
   await mkdir(join(local, 'requests'), { recursive: true });
+  await mkdir(join(local, 'results'), { recursive: true });
   await exec('rsync', ['-az', '--exclude=*.part', remote + '/requests/', join(local, 'requests') + '/'], { timeout: 120000 });
   let steps = [];
   try { steps = (await readdir(join(local, 'requests'))).sort(); } catch (e) { if (e.code !== 'ENOENT') throw e; }

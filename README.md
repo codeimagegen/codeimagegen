@@ -52,7 +52,7 @@ GRPO models are at step 250. Each 27B model is about 55 GB, each 9B model about 
 
 ### Installation
 
-Linux with NVIDIA GPUs and a CUDA 13 driver, Python 3.12 with its headers (`python3.12-dev` on Ubuntu), Node 22. macOS is not supported.
+Linux with NVIDIA GPUs and a CUDA 13 driver, Python 3.12 with its headers (`python3.12-dev` on Ubuntu), Node 22, GCC 11 or newer (`g++ --version`; on older systems load a newer gcc module or set `CXX`). macOS is not supported.
 
 Download the code:
 ```

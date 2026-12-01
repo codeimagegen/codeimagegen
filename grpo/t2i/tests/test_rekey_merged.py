@@ -40,6 +40,18 @@ class RekeyTests(unittest.TestCase):
                              ["model-00001-of-00002.safetensors", "model-00002-of-00002.safetensors"])
             self.assertFalse((Path(t) / "out.part").exists())
 
+    def test_single_unsharded_file(self):  # transformers writes one model.safetensors and no index for a small model
+        with tempfile.TemporaryDirectory() as t:
+            src = Path(t) / "src";src.mkdir()
+            w = {k: torch.randn(3, 4, dtype=torch.bfloat16) for k in ["lm_head.weight", "model.language_model.norm.weight"]}
+            save_file(w, src / "model.safetensors", metadata={"format": "pt"})
+            (src / "config.json").write_text(json.dumps(dict(architectures=["Qwen3_5ForCausalLM"])))
+            out = Path(t) / "out";rekey(src, out)
+            index = json.loads((out / "model.safetensors.index.json").read_text())["weight_map"]
+            self.assertEqual(index, {"lm_head.weight": "model.safetensors", "model.norm.weight": "model.safetensors"})
+            with safe_open(out / "model.safetensors", "pt") as f:
+                self.assertTrue(torch.equal(f.get_tensor("model.norm.weight"), w["model.language_model.norm.weight"]))
+
     def test_refuses_already_correct_and_multimodal(self):  # does not fire on a model that is already right
         with tempfile.TemporaryDirectory() as t:
             ok, _ = model(Path(t) / "ok", ["lm_head.weight", "model.embed_tokens.weight", "model.layers.0.w", "model.norm.weight"])

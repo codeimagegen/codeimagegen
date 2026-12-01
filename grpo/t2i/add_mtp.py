@@ -17,7 +17,7 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 
-from grpo.t2i.rekey_merged import sha256
+from grpo.t2i.rekey_merged import load_index, sha256
 
 PREFIX, SHARD = "mtp.", "model-mtp.safetensors"
 
@@ -26,7 +26,7 @@ def add_mtp(src: Path, base: Path, out: Path):
     config = json.loads((src / "config.json").read_text())
     if config.get("architectures") != ["Qwen3_5ForCausalLM"] or not config.get("mtp_num_hidden_layers"):
         raise ValueError("expected a text-only Qwen3_5ForCausalLM config that declares mtp_num_hidden_layers")
-    index = json.loads((src / "model.safetensors.index.json").read_text())
+    index = load_index(src)
     if any(k.startswith(PREFIX) for k in index["weight_map"]):
         raise ValueError("policy already has MTP weights")
     if any(k.startswith("model.language_model.") for k in index["weight_map"]):

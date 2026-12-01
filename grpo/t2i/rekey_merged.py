@@ -26,6 +26,15 @@ def sha256(p):
     return h.hexdigest()
 
 
+def load_index(d):
+    """The shard index; a single unsharded model.safetensors has none, so build one from its keys."""
+    p = d / "model.safetensors.index.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    with safe_open(d / "model.safetensors", "pt") as f:
+        return dict(metadata={}, weight_map={k: "model.safetensors" for k in f.keys()})
+
+
 def rename(key):
     return NEW + key[len(OLD):] if key.startswith(OLD) else key
 
@@ -34,7 +43,7 @@ def rekey(src: Path, out: Path):
     config = json.loads((src / "config.json").read_text())
     if config.get("architectures") != ["Qwen3_5ForCausalLM"]:
         raise ValueError(f"expected a text-only Qwen3_5ForCausalLM config, got {config.get('architectures')}")
-    index = json.loads((src / "model.safetensors.index.json").read_text())
+    index = load_index(src)
     if not any(k.startswith(OLD) for k in index["weight_map"]):
         raise ValueError("nothing to rename: weights already use the text-only layout")
     if any(k.startswith(("model.visual", "visual.")) for k in index["weight_map"]):

@@ -44,6 +44,15 @@ class AddMtpTests(unittest.TestCase):
             self.assertEqual((src / "SHA256SUMS").read_text(), "old\n")  # source untouched
             self.assertFalse((Path(t) / "out.part").exists())
 
+    def test_policy_without_index(self):  # a single model.safetensors, no index
+        with tempfile.TemporaryDirectory() as t:
+            src, _ = checkpoint(Path(t) / "policy", {"model.safetensors": ["lm_head.weight"]}, POLICY)
+            (src / "model.safetensors.index.json").unlink()
+            base, _ = checkpoint(Path(t) / "base", {"b.safetensors": ["mtp.fc.weight"]}, {})
+            out = Path(t) / "out";add_mtp(src, base, out)
+            index = json.loads((out / "model.safetensors.index.json").read_text())["weight_map"]
+            self.assertEqual(index, {"lm_head.weight": "model.safetensors", "mtp.fc.weight": SHARD})
+
     def test_refuses_unkeyed_policy_existing_mtp_and_base_without_mtp(self):
         with tempfile.TemporaryDirectory() as t:
             base, _ = checkpoint(Path(t) / "base", {"b.safetensors": ["mtp.fc.weight"]}, {})

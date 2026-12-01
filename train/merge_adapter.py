@@ -73,7 +73,7 @@ def main():
 
     Path(args.out).mkdir(parents=True, exist_ok=True)
     print(f"saving merged model to {args.out} ...", flush=True)
-    model.save_pretrained(args.out, safe_serialization=True)
+    model.save_pretrained(args.out, safe_serialization=True, max_shard_size="5GB")  # always shards, so an index is written
     AutoTokenizer.from_pretrained(args.base).save_pretrained(args.out)
     print("done")
 
