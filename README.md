@@ -2,7 +2,7 @@
 
 Pictor-27B, our released model, is on Hugging Face: https://huggingface.co/CodeImageGen/Pictor-27B
 
-[![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg)](#)&nbsp;
+[![arXiv](https://img.shields.io/badge/arXiv-2612.02434-b31b1b.svg)](https://arxiv.org/abs/2612.02434)&nbsp;
 [![Project page](https://img.shields.io/badge/Project-page-blue.svg)](https://codeimagegen.github.io)&nbsp;
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-yellow.svg)](https://huggingface.co/CodeImageGen)
 
@@ -22,7 +22,7 @@ and WISE.
 @article{wang2026codeimagegen,
   title   = {Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards},
   author  = {Wang, Nicole and Liang, Zhanhao and Leng, Xingjian and Zheng, Liang},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.02434},
   year    = {2026}
 }
 ```
